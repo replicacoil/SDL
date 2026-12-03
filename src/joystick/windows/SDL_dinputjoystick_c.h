@@ -31,19 +31,12 @@
 extern "C" {
 #endif
 
-typedef struct JoyStick_DeviceData
+struct SDL_JoystickDeviceData
 {
-    SDL_GUID guid;
-    char *joystickname;
-    Uint8 send_add_event;
-    SDL_JoystickID nInstanceID;
     DIDEVICEINSTANCE dxdevice;
-    char path[MAX_PATH];
-    int steam_virtual_gamepad_slot;
-    struct JoyStick_DeviceData *pNext;
-} JoyStick_DeviceData;
-
-extern JoyStick_DeviceData *SYS_Joystick;
+    Uint16 vendor;
+    Uint16 product;
+};
 
 typedef enum Type
 {
@@ -75,12 +68,15 @@ struct joystick_hwdata
     input_t Inputs[MAX_INPUTS];
     int NumInputs;
     int NumSliders;
+    bool exclusive;
     bool ff_initialized;
     DIEFFECT *ffeffect;
     LPDIRECTINPUTEFFECT ffeffect_ref;
 };
 
 extern const DIDATAFORMAT SDL_c_dfDIJoystick2;
+
+extern bool SDL_DINPUT_JoystickAcquireExclusive(SDL_Joystick *joystick);
 
 // Ends C function definitions when using C++
 #ifdef __cplusplus
